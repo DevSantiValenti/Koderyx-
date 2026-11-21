@@ -110,7 +110,7 @@ try {
   assert.equal(await page.locator('#kdx-regalos-filterStatus').textContent(), '2 experiencias para hacer tuyas.');
   assert((await page.locator('.model-request').first().getAttribute('href')).includes('wa.me/5493624701036'));
   await page.locator('[data-filter="all"]').click();
-  await page.getByRole('link', { name: 'Ver demostración de Una segunda oportunidad' }).click();
+  await page.locator('.experience .preview-link').first().click();
   await page.waitForURL(base + '/regalos/plantillas/reconciliacion.html');
   assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow');
   assert.equal(await page.locator('h1').count(), 1);

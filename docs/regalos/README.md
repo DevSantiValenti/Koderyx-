@@ -20,13 +20,15 @@ Las cinco plantillas incluyen ocho fotografías de muestra por defecto en `CONFI
 
 Cada álbum tiene su propio tratamiento: papel y cinta en reconciliación, tarjetas románticas en noviazgo, mosaico festivo en cumpleaños, postales en invitación y marcos editoriales en matrimonio. Los detalles se mantienen dentro de cada HTML para conservar entregas autónomas. Las fotografías de muestra se sirven como archivos locales; las plantillas no dependen de servidores externos para mostrarlas.
 
+El modelo de casamiento conserva la ruta histórica `propuesta-matrimonio.html` para no romper enlaces existentes, pero se presenta como **Invitación a mi casamiento**. En su `CONFIG`, completar `fechaEvento` con fecha, hora y zona horaria ISO (por ejemplo `2027-10-09T18:00:00-03:00`), `horaEvento`, `lugarEvento`, `direccionEvento`, `urlMapa` y `whatsappRsvp`. En modo demo, la fecha se muestra 120 días después de la visita y no se envían confirmaciones; en una entrega, desactivar `modoDemo` y configurar el número del anfitrión.
+
 ## Planes y presupuestos
 
 `src/data/gift-pricing.ts` centraliza planes, precios normales/de lanzamiento, extras, experiencias Premium y la vigencia de 3 meses. `RegalosPricing.astro` presenta esa información y `src/scripts/gift-quote.ts` calcula el resumen y prepara el enlace de WhatsApp con la selección del visitante.
 
 La promoción está configurada para los primeros cinco clientes. **No hay contador ni reserva automática de cupos**: se confirma la disponibilidad por WhatsApp. Al completar los cinco pedidos, cambiar `giftOffer.active` a `false` y volver a compilar/publicar. Las tarjetas y el calculador pasarán a precios normales juntos.
 
-Los extras ya incluidos no se vuelven a cobrar. El minijuego se ofrece únicamente como una de las experiencias incluidas en Premium; no aparece como extra independiente. La carta animada sí puede agregarse a otro plan. Fotos adicionales se cobran por paquete de hasta 10, y las correcciones por ronda. El diseño exclusivo reemplaza la base de plantilla por un mínimo de $90.000; alcance y total final quedan a confirmar. Las extensiones se consultan por separado y no se suman al cálculo.
+Los extras ya incluidos no se vuelven a cobrar. El minijuego se ofrece únicamente como una de las experiencias incluidas en Premium; no aparece como extra independiente. La carta animada sí puede agregarse a otro plan. Fotos adicionales se cobran por paquete de hasta 10. Cada plan incluye sus rondas de correcciones y no se ofrecen rondas adicionales como extra en el presupuesto. El diseño exclusivo reemplaza la base de plantilla por un mínimo de $90.000; alcance y total final quedan a confirmar. Las extensiones se consultan por separado y no se suman al cálculo.
 
 El extra de QR genera un código con el enlace definitivo de la página-regalo. Al escanearlo con la cámara del celular, abre esa página en el navegador. Se entrega como imagen para compartir o imprimir y se prepara después de publicar el sitio, ya que depende de su URL final. Si la URL cambia, hay que generar un QR nuevo.
 

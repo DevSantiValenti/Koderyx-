@@ -11,7 +11,7 @@
 - Galerías vacías, foto configurada, proporción `object-fit: cover`, recuperación del placeholder ante imagen rota, apertura/cierre del diálogo.
 - Personalización del nombre como texto literal, color configurable, encabezado de demo ocultable.
 - Memoria: ocho cartas, cuatro parejas completadas y reinicio.
-- Noviazgo y matrimonio: revelado de pregunta, respuesta positiva, respuesta negativa/tiempo y partículas.
+- Noviazgo: revelado de pregunta, respuesta positiva, respuesta negativa/tiempo y partículas. Invitación de casamiento: datos del evento, cuenta regresiva, revelado, confirmación de asistencia y partículas.
 - Cumpleaños: edad opcional y apertura de la dedicatoria del regalo.
 - Invitación: fecha futura, fecha vacía, fecha pasada, día imposible, zona ausente e inválida; sin `NaN` ni cuenta regresiva inválida.
 - Enlaces de WhatsApp y Maps: codificación de nombre/dirección; ocultación ante número inválido o dirección vacía; diferencia entre mensaje de demo y de entrega.

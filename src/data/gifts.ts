@@ -53,11 +53,11 @@ export const giftExperiences: GiftExperience[] = [
   {
     slug: 'propuesta-matrimonio',
     category: 'amor',
-    tag: 'Propuesta de matrimonio',
-    title: 'Para siempre con vos',
-    description: 'Una historia cinematográfica para dar juntos el próximo gran paso.',
+    tag: 'Invitación de casamiento',
+    title: 'Invitación a mi casamiento',
+    description: 'Una invitación elegante para compartir la historia, los detalles del gran día y confirmar asistencia.',
     previewClass: 'mat',
-    symbol: '◇',
-    previewTitle: ['Mi lugar favorito', 'es con vos.'],
+    symbol: '❦',
+    previewTitle: ['Nos casamos.', 'Te esperamos.'],
   },
 ];

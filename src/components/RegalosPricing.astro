@@ -104,7 +104,7 @@ import '../styles/regalos-pricing.css';
               </label>
               {extra.repeatable ? (
                 <select id={`gift-extra-${extra.id}`} name={`extra-${extra.id}`} data-extra={extra.id} aria-label={`Cantidad: ${extra.name}`}>
-                  {Array.from({ length: 11 }, (_, quantity) => <option value={quantity}>{quantity === 0 ? 'No agregar' : `${quantity} ${extra.id === 'fotos' ? quantity === 1 ? 'paquete' : 'paquetes' : quantity === 1 ? 'ronda' : 'rondas'}`}</option>)}
+                  {Array.from({ length: 11 }, (_, quantity) => <option value={quantity}>{quantity === 0 ? 'No agregar' : `${quantity} ${quantity === 1 ? 'paquete' : 'paquetes'}`}</option>)}
                 </select>
               ) : <input type="checkbox" id={`gift-extra-${extra.id}`} name={`extra-${extra.id}`} data-extra={extra.id} />}
             </div>
@@ -141,7 +141,7 @@ import '../styles/regalos-pricing.css';
     <div class="gift-terms">
       <article><h3>{giftOffer.months} meses para compartir</h3><p>La vigencia comienza al publicar la página definitiva. Si querés conservarla más tiempo, consultanos por una extensión o renovación con costo a acordar.</p></article>
       <article><h3>50% al confirmar, 50% al publicar</h3><p>Abonás la mitad al confirmar el pedido y el resto antes de la publicación definitiva. Coordinamos la fecha de entrega antes de comenzar.</p></article>
-      <article><h3>Correcciones sobre tu elección</h3><p>Las rondas incluidas cubren ajustes sobre el diseño elegido, no rediseños completos. En invitaciones de cumpleaños se incluyen fecha, ubicación, cuenta regresiva y confirmación por WhatsApp.</p></article>
+      <article><h3>Correcciones sobre tu elección</h3><p>Las rondas incluidas cubren ajustes sobre el diseño elegido, no rediseños completos. En las invitaciones de cumpleaños y casamiento se incluyen fecha, ubicación, cuenta regresiva y confirmación por WhatsApp.</p></article>
     </div>
   </div>
 </section>

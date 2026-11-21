@@ -27,7 +27,7 @@ for (const file of htmlFiles) {
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   check(Boolean(title) && !titles.has(title), `${path}: title ausente o duplicado`);
   titles.add(title);
-  const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+  const description = html.match(/<meta\b[^>]*name="description"[^>]*content="([^"]+)"/s)?.[1];
   check(Boolean(description) && !descriptions.has(description), `${path}: description ausente o duplicada`);
   descriptions.add(description);
   if (template) {

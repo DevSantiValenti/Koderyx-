@@ -35,7 +35,6 @@ export const giftExtras = [
     price: 4000,
     repeatable: false,
   },
-  { id: 'correcciones', name: 'Ronda adicional de correcciones', price: 4000, repeatable: true },
 ] as const;
 
 export const giftSurprises = [
@@ -120,6 +119,6 @@ export function calculateGiftQuote(selection: GiftQuoteSelection, promotion = gi
     basePrice, regularPrice: exclusive ? exclusiveDesignPrice : plan.price,
     extras, total, deposit: total / 2,
     photos: exclusive ? null : plan.photos + extraQuantity('fotos') * 10,
-    corrections: exclusive ? null : plan.corrections + extraQuantity('correcciones'),
+    corrections: exclusive ? null : plan.corrections,
   };
 }

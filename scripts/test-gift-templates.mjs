@@ -3,6 +3,13 @@ import { chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
+import { runInNewContext } from 'node:vm';
+
+function readConfig(html) {
+  const match = html.match(/const CONFIG = (\{[\s\S]*?\n\s*\});/);
+  assert(match, 'The template must include a CONFIG object');
+  return { source: match[0], config: JSON.parse(JSON.stringify(runInNewContext(`(${match[1]})`))) };
+}
 
 const root = resolve('dist');
 const base = 'https://gift-templates.test';
@@ -22,13 +29,12 @@ await context.route('**/*', async (route) => {
   let html = extension === '.html' ? body.toString('utf8') : null;
   const variant = url.searchParams.get('photos');
   if (variant && html) {
-    const match = html.match(/const CONFIG = (\{.*?\n\});/s);
-    const config = JSON.parse(match[1]);
+    const { source, config } = readConfig(html);
     config.fotos = variant === 'empty' ? [] : Array.from({ length: variant === 'many' ? 25 : 8 }, (_, i) => ({
       src: variant === 'broken' && i === 0 ? 'missing.jpg' : sample,
       pie: `Recuerdo ${i + 1}`, alt: `Fotografía de prueba ${i + 1}`,
     }));
-    html = html.replace(match[0], 'const CONFIG = ' + JSON.stringify(config) + ';');
+    html = html.replace(source, 'const CONFIG = ' + JSON.stringify(config) + ';');
     body = Buffer.from(html);
   }
   const contentTypes = { '.html': 'text/html', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
@@ -59,7 +65,7 @@ try {
   for (const slug of slugs) {
     const url = `${base}/regalos/plantillas/${slug}.html`;
     const original = await readFile(resolve(root, `regalos/plantillas/${slug}.html`), 'utf8');
-    const config = JSON.parse(original.match(/const CONFIG = (\{.*?\n\});/s)[1]);
+    const { config } = readConfig(original);
     assert.equal(config.fotos.length, 8);
     assert.equal(new Set(config.fotos.map((photo) => photo.pie)).size, 8);
     for (const width of [320, 390, 768, 1440]) {

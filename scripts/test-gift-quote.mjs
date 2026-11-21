@@ -11,14 +11,15 @@ for (const plan of giftPlans) {
   assert.equal(calculateGiftQuote(selection, true).total, plan.launchPrice);
   assert.equal(calculateGiftQuote(selection, false).total, plan.price);
 }
-assert.equal(calculateGiftQuote({ plan: 'estandar', surprise: 'caja', extras: { musica: 1, fotos: 2, correcciones: 1 } }).total, 38900);
+assert.equal(calculateGiftQuote({ plan: 'estandar', surprise: 'caja', extras: { musica: 1, fotos: 2, correcciones: 1 } }).total, 34900);
+assert.equal(calculateGiftQuote({ plan: 'estandar', surprise: '', extras: { correcciones: 2 } }).corrections, 1);
 for (const surprise of giftSurprises) {
   const quote = calculateGiftQuote({ plan: 'premium', surprise: surprise.id, extras: { musica: 1, video: 1, qr: 1, [surprise.id]: 1 } });
   assert.equal(quote.total, 44900, `Premium must not double-charge ${surprise.id}`);
 }
 const custom = calculateGiftQuote({ plan: 'exclusivo', surprise: 'carta', extras: { qr: 1 } });
-assert.equal(custom.total, 93000);
-assert.equal(custom.deposit, 46500);
+assert.equal(custom.total, 94000);
+assert.equal(custom.deposit, 47000);
 assert.equal(custom.photos, null);
 assert.equal(custom.promotion, false);
 assert.equal(calculateGiftQuote({ plan: 'estandar', surprise: '', extras: { fotos: -1, musica: NaN, correcciones: Infinity } }).total, 19900);
@@ -81,6 +82,10 @@ try {
   assert.match(await page.locator('[data-selected-requirements]').textContent(), /4 y 8 momentos/i);
   await page.locator('#gift-surprise').selectOption('carta');
   await page.locator('#gift-media').selectOption('Mensaje de voz personalizado');
+  await page.locator('#gift-template').selectOption('propuesta-matrimonio');
+  assert.equal(await page.locator('#gift-template option:checked').textContent(), 'Invitación a mi casamiento');
+  assert(await page.locator('[data-invitation-note]').isVisible());
+  assert((await message()).includes('Invitación a mi casamiento'));
   await page.locator('#gift-template').selectOption('invitacion-cumpleanos');
   await page.locator('#gift-name').fill('Ana & Juan');
   await page.locator('#gift-recipient').fill('María');
@@ -105,8 +110,8 @@ try {
   assert(!text.includes('lanzamiento'));
   for (const extra of giftExtras.filter((item) => !item.repeatable)) await page.locator(`#gift-extra-${extra.id}`).check();
   await page.locator('#gift-extra-fotos').selectOption('2');
-  await page.locator('#gift-extra-correcciones').selectOption('2');
-  assert.equal(await amount(), 130000);
+  assert.equal(await page.locator('#gift-extra-correcciones').count(), 0);
+  assert.equal(await amount(), 123000);
   await page.locator('[data-quote-template="pedido-noviazgo"]').click();
   assert.equal(await plan.inputValue(), 'estandar');
   assert.equal(await page.locator('#gift-template').inputValue(), 'pedido-noviazgo');

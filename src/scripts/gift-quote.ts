@@ -58,7 +58,7 @@ export function initGiftQuote() {
       ? 'Diseño creado desde cero. La cantidad de fotos, las correcciones y las interacciones se definen al cotizar.'
       : 'Podés recorrer las demos y elegir una como punto de partida.';
     const templateName = quote.exclusive ? 'Diseño desde cero' : giftExperiences.find((item) => item.slug === template.value)?.title ?? 'A definir';
-    const invitation = !quote.exclusive && template.value === 'invitacion-cumpleanos';
+    const invitation = !quote.exclusive && ['invitacion-cumpleanos', 'propuesta-matrimonio'].includes(template.value);
     form!.querySelector<HTMLElement>('[data-invitation-note]')!.hidden = !invitation;
     const extension = duration.value === 'extension';
     const prefix = quote.exclusive ? 'Desde ' : '';
