@@ -9,7 +9,7 @@ const root = resolve('dist');
 const base = 'https://koderyx.test';
 const browser = await chromium.launch({ ...(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : {}), headless: true, args: ['--no-sandbox'] });
 const errors = [], checks = [], violations = [];
-const routes = ['/', '/servicios', '/proyectos', '/proyectos/sonrie-plus', '/proyectos/electrodental-nea', '/proyectos/gimnasios', '/proyectos/turnero-facil', '/proyectos/escarlata-nails', '/contacto', '/privacidad', '/regalos', '/regalos/plantillas/reconciliacion.html', '/regalos/plantillas/pedido-noviazgo.html', '/regalos/plantillas/feliz-cumpleanos.html', '/regalos/plantillas/invitacion-cumpleanos.html', '/regalos/plantillas/propuesta-matrimonio.html', '/gracias', '/404.html'];
+const routes = ['/', '/servicios', '/proyectos', '/proyectos/sonrie-plus', '/proyectos/electrodental-nea', '/proyectos/gimnasios', '/proyectos/turnero-facil', '/proyectos/escarlata-nails', '/contacto', '/privacidad', '/regalos', '/invitaciones', '/regalos/plantillas/reconciliacion.html', '/regalos/plantillas/pedido-noviazgo.html', '/regalos/plantillas/feliz-cumpleanos.html', '/regalos/plantillas/invitacion-cumpleanos.html', '/regalos/plantillas/propuesta-matrimonio.html', '/gracias', '/404.html'];
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 const posts = [], postPaths = [];
 let failPost = false;
@@ -83,11 +83,13 @@ try {
           return images.length === 2 && images.every(image => image.complete && image.naturalWidth > 0);
         });
       }
-      if ([390, 1440].includes(width) && ['/', '/contacto', '/proyectos/sonrie-plus', '/proyectos/electrodental-nea', '/proyectos/gimnasios', '/proyectos/turnero-facil', '/proyectos/escarlata-nails', '/servicios', '/privacidad', '/regalos'].includes(path)) {
+      if ([390, 1440].includes(width) && ['/', '/contacto', '/proyectos/sonrie-plus', '/proyectos/electrodental-nea', '/proyectos/gimnasios', '/proyectos/turnero-facil', '/proyectos/escarlata-nails', '/servicios', '/privacidad', '/regalos', '/invitaciones'].includes(path)) {
         const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
         violations.push(...result.violations.map(item => ({ width, path, id: item.id, impact: item.impact, nodes: item.nodes.map(node => ({ target: node.target, summary: node.failureSummary })) })));
       }
       if ([390, 1440].includes(width) && path === '/') await page.screenshot({ path: `reports/home-${width}.png`, fullPage: true });
+      if ([390, 1440].includes(width) && path === '/invitaciones') await page.screenshot({ path: `reports/invitaciones-${width}.png`, fullPage: true });
+      if ([390, 1440].includes(width) && path === '/regalos') await page.screenshot({ path: `reports/regalos-${width}.png`, fullPage: true });
     }
   }
   await page.setViewportSize({ width: 390, height: 844 });
@@ -112,8 +114,43 @@ try {
   await page.locator('[data-filter="all"]').click();
   await page.locator('.experience .preview-link').first().click();
   await page.waitForURL(base + '/regalos/plantillas/reconciliacion.html');
+  assert((await page.evaluate(() => window.__events)).some(event => event[1] === 'gift_demo_view' && event[2].template === 'reconciliacion'));
   assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow');
   assert.equal(await page.locator('h1').count(), 1);
+  await page.goto(base + '/invitaciones');
+  assert.equal(await page.locator('#main-navigation a[href="/invitaciones"]').getAttribute('aria-current'), 'page');
+  const plans = page.locator('#planes');
+  assert(!(await plans.evaluate(element => element.open)));
+  await plans.locator('summary').click();
+  assert(await plans.evaluate(element => element.open));
+  assert.equal(await page.locator('.inv-plan-card:visible').count(), 3);
+  assert((await page.locator('.inv-plan-card').last().textContent()).includes('Hasta 25 fotografías'));
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Invitation plans overflow at ${width}px`);
+    const audit = await new AxeBuilder({ page }).include('#planes').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    assert.deepEqual(audit.violations, [], `Invitation plans accessibility at ${width}px`);
+    await plans.screenshot({ path: `reports/invitaciones-planes-${width}.png` });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.inv-plan-card').nth(1).getByText('Elegir Intermedio').click();
+  await page.waitForURL(/\/regalos\?plan=intermedio/);
+  assert.equal(await page.locator('#gift-plan').inputValue(), 'intermedio');
+  await page.goto(base + '/invitaciones');
+  assert(await page.locator('[data-moment-panel="before"]').isVisible());
+  await page.locator('[data-rsvp-example]').click();
+  assert(await page.locator('[data-rsvp-help]').isVisible());
+  await page.locator('[data-moment="after"]').click();
+  assert(await page.locator('[data-moment-panel="after"]').isVisible());
+  assert(await page.locator('[data-moment-panel="before"]').isHidden());
+  assert((await page.evaluate(() => window.__events)).some(event => event[1] === 'two_moments_view' && event[2].moment === 'after'));
+  await page.locator('.inv-model').last().getByText('Armar presupuesto').click();
+  await page.waitForURL(/\/regalos\?template=propuesta-matrimonio/);
+  assert.equal(await page.locator('#gift-template').inputValue(), 'propuesta-matrimonio');
+  await page.locator('#gift-plan').selectOption('premium');
+  assert((await page.evaluate(() => window.__events)).some(event => event[1] === 'gift_quote_start'));
+  await page.locator('[data-quote-send]').click();
+  assert((await page.evaluate(() => window.__events)).some(event => event[1] === 'gift_whatsapp_click' && event[2].template === 'propuesta-matrimonio' && event[2].plan === 'premium'));
   await page.goto(base + '/');
   const question = page.locator('summary').first();
   await question.focus();

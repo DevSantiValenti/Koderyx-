@@ -3,6 +3,9 @@ import { giftExperiences } from '../data/gifts';
 import { site } from '../config/site';
 import RegalosPricing from './RegalosPricing.astro';
 import '../styles/regalos-catalog-links.css';
+import '../styles/regalos-offer.css';
+import '../styles/regalos-editorial.css';
+import { giftPlans, giftOffer, formatGiftPrice } from '../data/gift-pricing';
 
 const contactUrl = (model?: string) => {
   const message = model
@@ -13,23 +16,28 @@ const contactUrl = (model?: string) => {
 ---
 <div class="catalog" data-kdx-regalos>
   <div class="catalog-wrap">
-    <section class="catalog-hero">
-      <div>
-        <p class="eyebrow"><span class="dot"></span> No es solo una página. Es un momento.</p>
-        <h1>Regalá algo<br />que no se<br /><em>olvida.</em></h1>
-        <p class="lead">Páginas web personalizadas para momentos especiales</p>
+    <section class="catalog-hero" aria-labelledby="regalos-title">
+      <img class="catalog-hero-photo" src="/regalos/hero-celebraciones.webp" alt="" width="2172" height="724" fetchpriority="high" />
+      <div class="catalog-hero-content">
+        <p class="eyebrow">Invitaciones & regalos digitales</p>
+        <h1 id="regalos-title">Cada historia merece <em>ser recordada.</em></h1>
+        <p class="lead">Convertimos tus fotos, palabras y momentos en una página para celebrar, invitar o sorprender.</p>
         <div class="actions">
           <a class="btn" href="#kdx-regalos-coleccion">Encontrá tu experiencia <span aria-hidden="true">↗</span></a>
           <a class="btn secondary" href="#kdx-regalos-planes">Ver planes y precios</a>
         </div>
-        <p class="under-cta"><span aria-hidden="true">✧</span> Tu historia. Un enlace. Algo inolvidable.</p>
+        <p class="hero-price">Desde <strong>{formatGiftPrice(giftOffer.active ? giftPlans[0].launchPrice : giftPlans[0].price)} ARS</strong>{giftOffer.active ? ' · promoción sujeta a confirmación de cupo' : ' · pago único'}</p>
+        <p class="under-cta">Una experiencia hecha para compartir.</p>
       </div>
-      <div class="hero-collage" aria-hidden="true">
-        <div class="collage-orbit"></div>
-        <div class="mini mini-love"><p>Hay algo que quiero decirte</p><span class="motif">♡</span><h3>Me gustás.<br />Así, simple.</h3><p>Un pequeño gran comienzo</p></div>
-        <div class="mini mini-birthday"><span class="motif">✦</span><p>Hoy es tu día</p><h3>Un regalo<br />para vos.</h3><p>Pedí un deseo</p></div>
-        <div class="mini mini-letter"><span class="motif">♡</span><h3>Algunas palabras,<br />desde el corazón.</h3><p>Para alguien especial</p></div>
-      </div>
+    </section>
+    <section class="gift-quick-guide" aria-label="Qué necesitás y qué recibís">
+      <div><span>01 / Nos enviás</span><strong>Tus textos, fotos y detalles</strong><p>Te ayudamos a ordenar la idea. Música y video son opcionales según el plan.</p></div>
+      <div><span>02 / Lo preparamos</span><strong>Habitualmente en 1 a 3 días hábiles</strong><p>El plazo se coordina desde que recibimos el material completo y confirmamos el pedido.</p></div>
+      <div><span>03 / Lo compartís</span><strong>Un enlace propio, listo para enviar</strong><p>Incluye {giftOffer.months} meses de publicación desde la entrega definitiva.</p></div>
+    </section>
+    <section class="gift-live-demo" aria-labelledby="gift-live-demo-title">
+      <div class="gift-live-demo-copy"><p class="eyebrow">Así se ve en un celular</p><h2 id="gift-live-demo-title">Explorá una experiencia real.</h2><p>Esta es la demostración de cumpleaños, con fotos de muestra. Tu versión lleva tus recuerdos, textos y detalles.</p><a class="btn" href="/regalos/plantillas/feliz-cumpleanos.html">Abrir demostración completa <span aria-hidden="true">↗</span></a></div>
+      <div class="gift-phone" aria-hidden="true"><div class="gift-phone-screen"><iframe src="/regalos/plantillas/feliz-cumpleanos.html" title="Vista previa móvil del regalo de cumpleaños" loading="lazy" tabindex="-1"></iframe></div></div>
     </section>
     <div class="collection-strip">
       <span><i>♡</i> Historias de amor</span>
@@ -62,7 +70,7 @@ const contactUrl = (model?: string) => {
               <p>{experience.description}</p>
               <a href={`/regalos/plantillas/${experience.slug}.html`} aria-label={`Ver demostración de ${experience.title}`}>Ver demostración <span aria-hidden="true">↗</span></a>
               <a href="#kdx-regalos-presupuesto" data-quote-template={experience.slug} aria-label={`Presupuestar ${experience.title}`}>Presupuestar este modelo</a>
-              <a class="whatsapp model-request" href={contactUrl(experience.title)} data-event="click_whatsapp" target="_blank" rel="noopener noreferrer" aria-label={`Solicitar ${experience.title} por WhatsApp`}>Solicitar este modelo <span aria-hidden="true">↗</span></a>
+              <a class="whatsapp model-request" href={contactUrl(experience.title)} data-event="click_whatsapp" data-analytics-template={experience.slug} data-analytics-source="catalog-card" target="_blank" rel="noopener noreferrer" aria-label={`Solicitar ${experience.title} por WhatsApp`}>Solicitar este modelo <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         ))}
@@ -80,7 +88,7 @@ const contactUrl = (model?: string) => {
       <div class="steps">
         <article><h3>Sorpresas románticas</h3><p>Una carta para expresarte o un pedido de noviazgo: explorá nuestras <a href="/regalos/plantillas/pedido-noviazgo.html">páginas románticas personalizables</a> y elegí cómo contar tu historia.</p></article>
         <article><h3>Un cumpleaños diferente</h3><p>Para amistades, familia o pareja: el <a href="/regalos/plantillas/feliz-cumpleanos.html">regalo digital de cumpleaños</a> combina una dedicatoria, fotografías y una caja con un mensaje sorpresa.</p></article>
-        <article><h3>Invitaciones digitales</h3><p>Compartí los detalles de tu festejo con una <a href="/regalos/plantillas/invitacion-cumpleanos.html">invitación de cumpleaños</a> o una <a href="/regalos/plantillas/propuesta-matrimonio.html">invitación de casamiento</a>: fecha, cuenta regresiva, ubicación y confirmación por WhatsApp.</p></article>
+        <article><h3>Invitaciones digitales</h3><p>Compartí fecha, ubicación y confirmación por WhatsApp. Conocé las opciones de <a href="/invitaciones">invitaciones de cumpleaños y casamiento</a>.</p></article>
       </div>
     </div>
   </section>
@@ -113,7 +121,7 @@ const contactUrl = (model?: string) => {
         <details><summary>¿Cómo recibe la página esa persona?</summary><p>Con un enlace propio que podés enviar por WhatsApp, mensaje de Instagram o el medio que prefieras. La página final se publica en un sitio de Netlify independiente del dominio principal de Koderyx y se abre en el navegador.</p></details>
         <details><summary>¿Puedo cambiar los textos y las fotos?</summary><p>Sí. Personalizamos nombres, dedicatorias, fotografías, colores y los detalles de tu experiencia. Las imágenes de las demos son espacios de muestra.</p></details>
         <details><summary>¿Se puede agregar música?</summary><p>Sí, de forma opcional, con un archivo que tengas permiso para usar. La persona decide cuándo reproducirla desde un botón.</p></details>
-        <details><summary>¿Cuánto cuesta y cuándo se entrega?</summary><p>Podés ver los <a href="#kdx-regalos-planes">planes y precios</a> y <a href="#kdx-regalos-presupuesto">armar tu presupuesto</a> con los extras que quieras. Confirmamos el alcance, la disponibilidad de la promoción y la fecha de entrega por WhatsApp antes de comenzar.</p></details>
+        <details><summary>¿Cuánto cuesta y cuándo se entrega?</summary><p>Podés ver los <a href="#kdx-regalos-planes">planes y precios</a> y <a href="#kdx-regalos-presupuesto">armar tu presupuesto</a> con los extras que quieras. Habitualmente preparamos una página en 1 a 3 días hábiles desde que recibimos el material completo y confirmamos el pedido. Acordamos el alcance, la disponibilidad de la promoción y la fecha concreta por WhatsApp antes de comenzar.</p></details>
         <details><summary>¿Cuánto tiempo queda publicada?</summary><p>El precio incluye 3 meses desde la publicación definitiva. Podés solicitar una extensión o renovación; su duración y costo se acuerdan por WhatsApp.</p></details>
         <details><summary>¿Cómo se paga y qué correcciones incluye?</summary><p>Abonás el 50% al confirmar el pedido y el 50% restante antes de publicar la página definitiva. Cada plan indica sus rondas de correcciones: son ajustes sobre el diseño elegido, no rediseños completos.</p></details>
         <details><summary>¿Qué hace el código QR personalizado?</summary><p>El código QR contiene el enlace de la página-regalo. Cuando alguien lo escanea con la cámara del celular, la página se abre directamente en el navegador. Te lo entregamos como una imagen lista para enviar por WhatsApp, agregar a una tarjeta o imprimir. Se genera después de publicar la página definitiva, porque necesita su enlace final.</p></details>

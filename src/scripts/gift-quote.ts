@@ -1,5 +1,6 @@
 import { giftExtras, giftOffer, calculateGiftQuote, formatGiftPrice as money } from '../data/gift-pricing';
 import { giftExperiences } from '../data/gifts';
+import { trackEvent } from './analytics';
 
 export function initGiftQuote() {
   const root = document.querySelector<HTMLElement>('[data-gift-builder]');
@@ -16,6 +17,12 @@ export function initGiftQuote() {
   const send = form.querySelector<HTMLAnchorElement>('[data-quote-send]')!;
   const extraInputs = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-extra]')];
   let previousSummary = '';
+  let quoteStarted = false;
+  const startQuote = () => {
+    if (quoteStarted) return;
+    quoteStarted = true;
+    trackEvent('gift_quote_start', { location: '/regalos', plan: plan.value, template: template.value || 'sin_elegir' });
+  };
   const value = (id: string) => field(id).value.trim();
   const quantities = () => Object.fromEntries(extraInputs.map((input) => [
     input.dataset.extra!, input instanceof HTMLInputElement ? Number(input.checked) : Number(input.value),
@@ -111,7 +118,7 @@ export function initGiftQuote() {
     const date = value('date');
     const readableDate = date ? date.split('-').reverse().join('/') : 'A coordinar';
     const message = [
-      '¡Hola, Koderyx! Armé este presupuesto para una página de regalo:',
+      invitation ? '¡Hola, Koderyx! Armé este presupuesto para una invitación digital:' : '¡Hola, Koderyx! Armé este presupuesto para una página de regalo:',
       '',
       `Plan: ${quote.name}`,
       `Plantilla: ${templateName}`,
@@ -140,12 +147,15 @@ export function initGiftQuote() {
       'Quisiera confirmar disponibilidad, alcance y fecha de entrega.',
     ].join('\n');
     send.href = `https://wa.me/${root!.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
+    send.dataset.analyticsPlan = plan.value;
+    send.dataset.analyticsTemplate = template.value || 'sin_elegir';
     send.hidden = false;
   }
 
   form.addEventListener('submit', (event) => event.preventDefault());
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
+  send.addEventListener('click', startQuote);
+  form.addEventListener('input', () => { startQuote(); update(); });
+  form.addEventListener('change', () => { startQuote(); update(); });
   document.querySelectorAll<HTMLAnchorElement>('[data-quote-plan], [data-quote-template]').forEach((link) => {
     link.addEventListener('click', () => {
       if (link.dataset.quotePlan) plan.value = link.dataset.quotePlan;
@@ -154,9 +164,15 @@ export function initGiftQuote() {
         if (plan.value === 'exclusivo') plan.value = 'estandar';
       }
       update();
+      startQuote();
       plan.focus({ preventScroll: true });
     });
   });
   form.querySelector<HTMLFieldSetElement>('[data-gift-controls]')!.disabled = false;
+  const query = new URLSearchParams(window.location.search);
+  const requestedPlan = query.get('plan');
+  if (requestedPlan && ['estandar', 'intermedio', 'premium'].includes(requestedPlan)) plan.value = requestedPlan;
+  const requested = query.get('template');
+  if (requested && giftExperiences.some((experience) => experience.slug === requested)) template.value = requested;
   update();
 }

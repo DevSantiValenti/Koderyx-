@@ -20,6 +20,7 @@ const context = await browser.newContext({ reducedMotion: 'reduce' });
 const errors = [], checks = [];
 await context.route('**/*', async (route) => {
   const url = new URL(route.request().url());
+  if (url.origin === 'https://www.googletagmanager.com') return route.abort();
   assert.equal(url.origin, base, 'Templates must stay self-contained during this test');
   const file = resolve(root, '.' + url.pathname);
   assert(file.startsWith(root + '/'));
@@ -37,7 +38,7 @@ await context.route('**/*', async (route) => {
     html = html.replace(source, 'const CONFIG = ' + JSON.stringify(config) + ';');
     body = Buffer.from(html);
   }
-  const contentTypes = { '.html': 'text/html', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
+  const contentTypes = { '.html': 'text/html', '.js': 'application/javascript', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
   await route.fulfill({ contentType: contentTypes[extension] ?? 'application/octet-stream', body });
 });
 const page = await context.newPage();

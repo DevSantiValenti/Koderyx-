@@ -1,0 +1,46 @@
+---
+import { site } from '../config/site';
+const requestUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('¡Hola, Koderyx! Me interesa la idea «Un enlace, dos momentos» para mi invitación. Quisiera consultar el alcance y el precio.')}`;
+---
+<section class="inv-moments" id="dos-momentos" aria-labelledby="inv-moments-title" data-two-moments>
+  <div class="inv-moments-intro">
+    <p class="inv-kicker">Una idea para seguir compartiendo</p>
+    <h2 id="inv-moments-title">Un enlace.<br /><em>Dos momentos.</em></h2>
+    <p>Imaginá una invitación que, después de la fiesta, pueda convertirse en un agradecimiento y un pequeño álbum. Tocá cada vista para explorar el concepto.</p>
+    <div class="inv-switch" role="group" aria-label="Vista de la demostración">
+      <button type="button" data-moment="before" aria-pressed="true">Antes del evento</button>
+      <button type="button" data-moment="after" aria-pressed="false">Después del evento</button>
+    </div>
+    <p class="inv-prototype-note">Demostración conceptual con fotos y datos de ejemplo. Preparar la versión posterior al evento requiere material nuevo y se cotiza por separado.</p>
+    <a class="inv-text-link" href={requestUrl} data-event="click_whatsapp" data-analytics-source="two-moments" target="_blank" rel="noopener noreferrer">Consultar esta posibilidad ↗</a>
+  </div>
+  <div class="inv-moment-phone" aria-label="Vista previa de la invitación">
+    <div class="inv-moment-screen" data-moment-panel="before">
+      <img src="/regalos/imagenes-demo/propuesta-matrimonio/01.jpg" alt="Pareja de ejemplo sentada junto a un lago" width="1200" height="1500" loading="lazy" />
+      <div class="inv-moment-body"><span>INVITACIÓN DE EJEMPLO · ANTES</span><h3>Nos casamos.<br />Te esperamos.</h3><p>Una tarde para celebrar juntos todo lo que nos trajo hasta acá.</p><dl><div><dt>Cuándo</dt><dd>12 de diciembre · 18 h</dd></div><div><dt>Dónde</dt><dd>Jardín de ejemplo · Resistencia</dd></div></dl><button type="button" data-rsvp-example>Confirmar por WhatsApp ↗</button><p class="inv-rsvp-help" data-rsvp-help hidden role="status">En una invitación real, este botón abre WhatsApp del anfitrión con la respuesta lista para revisar y enviar.</p></div>
+    </div>
+    <div class="inv-moment-screen inv-moment-after" data-moment-panel="after" hidden>
+      <div class="inv-moment-body"><span>RECUERDO DE EJEMPLO · DESPUÉS</span><h3>Gracias por<br />estar ahí.</h3><p>Lo que vivimos juntos merece quedarse un ratito más.</p></div>
+      <div class="inv-memory-grid"><img src="/regalos/imagenes-demo/propuesta-matrimonio/02.jpg" alt="Primer recuerdo de ejemplo" width="1200" height="1500" loading="lazy" /><img src="/regalos/imagenes-demo/propuesta-matrimonio/03.jpg" alt="Segundo recuerdo de ejemplo" width="1200" height="1500" loading="lazy" /><img src="/regalos/imagenes-demo/propuesta-matrimonio/04.jpg" alt="Tercer recuerdo de ejemplo" width="1200" height="1500" loading="lazy" /></div>
+      <p class="inv-after-note">Por los abrazos, las risas y todo lo que vamos a recordar. ♡</p>
+    </div>
+  </div>
+</section>
+<script>
+  import { trackEvent } from '../scripts/analytics';
+  const root = document.querySelector<HTMLElement>('[data-two-moments]');
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-moment]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-moment-panel]')];
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const moment = button.dataset.moment;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      panels.forEach(panel => { panel.hidden = panel.dataset.momentPanel !== moment; });
+      trackEvent('two_moments_view', { location: '/invitaciones', moment: moment || 'unknown' });
+    }));
+    root.querySelector<HTMLButtonElement>('[data-rsvp-example]')?.addEventListener('click', () => {
+      const help = root.querySelector<HTMLElement>('[data-rsvp-help]');
+      if (help) help.hidden = false;
+    });
+  }
+</script>

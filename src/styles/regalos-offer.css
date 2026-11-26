@@ -1,0 +1,14 @@
+:where(html.kdx-regalos) .hero-price{margin:18px 0 0;color:#d9e5ce;font-size:.94rem}
+:where(html.kdx-regalos) .hero-price strong{color:#c4f56b;font-size:1.13rem}
+:where(html.kdx-regalos) .gift-quick-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:5px 0 52px}
+:where(html.kdx-regalos) .gift-quick-guide>div{border:1px solid #414d39;border-radius:16px;background:#1c211b;padding:23px 24px}
+:where(html.kdx-regalos) .gift-quick-guide span{display:block;color:#bdf46b;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+:where(html.kdx-regalos) .gift-quick-guide strong{display:block;color:#f2f4ed;font-size:1rem;line-height:1.4}
+:where(html.kdx-regalos) .gift-quick-guide p{color:#bac7b2;font-size:.83rem;line-height:1.6;margin:9px 0 0}
+:where(html.kdx-regalos) .gift-live-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);align-items:center;gap:42px;border:1px solid #3c4734;border-radius:24px;background:radial-gradient(circle at 78% 45%,#2e4128,#1b211a 58%);padding:34px 44px;margin-bottom:54px;overflow:hidden}
+:where(html.kdx-regalos) .gift-live-demo-copy h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:10px 0 17px;color:#f3f4ed}
+:where(html.kdx-regalos) .gift-live-demo-copy>p:not(.eyebrow){max-width:460px;color:#c8d3c0;line-height:1.7;margin-bottom:27px}
+:where(html.kdx-regalos) .gift-phone{width:252px;height:538px;padding:8px;margin:auto;border:5px solid #10120f;border-radius:34px;background:#10120f;box-shadow:0 28px 55px #0008;transform:rotate(3deg)}
+:where(html.kdx-regalos) .gift-phone-screen{width:226px;height:511px;border-radius:22px;overflow:hidden;background:#fbf6ed;position:relative}
+:where(html.kdx-regalos) .gift-phone iframe{width:390px;height:884px;border:0;transform:scale(.58);transform-origin:top left;pointer-events:none}
+@media(max-width:800px){:where(html.kdx-regalos) .gift-quick-guide{grid-template-columns:1fr;gap:10px}:where(html.kdx-regalos) .gift-live-demo{grid-template-columns:1fr;padding:30px 23px;gap:25px}:where(html.kdx-regalos) .gift-phone{transform:rotate(0)}}

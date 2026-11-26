@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InvitationTwoMoments from '../components/InvitationTwoMoments.astro';
+import { giftExperiences } from '../data/gifts';
+import { giftOffer, giftPlans, formatGiftPrice } from '../data/gift-pricing';
+import { site } from '../config/site';
+import '../styles/invitaciones.css';
+
+const invitations = giftExperiences.filter(({ slug }) => ['invitacion-cumpleanos', 'propuesta-matrimonio'].includes(slug));
+const price = (plan: typeof giftPlans[number]) => formatGiftPrice(giftOffer.active ? plan.launchPrice : plan.price);
+const invitationPlanDescriptions: Record<string, string> = {
+  estandar: 'Lo esencial para invitar con una página propia y todos los datos del encuentro.',
+  intermedio: 'Más espacio para recuerdos, fotografías y una canción elegida por vos.',
+  premium: 'Una experiencia más expresiva, con una interacción especial y contenido audiovisual.',
+};
+const schema = {
+  '@type': 'CollectionPage',
+  name: 'Invitaciones digitales personalizadas de Koderyx',
+  description: 'Invitaciones digitales de cumpleaños y casamiento con fecha, ubicación y confirmación por WhatsApp.',
+  url: `${site.domain}/invitaciones`,
+  inLanguage: 'es-AR',
+};
+---
+<Layout
+  title="Invitaciones digitales de cumpleaños y casamiento | Koderyx"
+  description="Invitaciones digitales personalizadas para cumpleaños y casamientos. Compartí fecha, ubicación y confirmación por WhatsApp en un enlace hecho con tu historia."
+  schema={schema}
+  theme="regalos"
+>
+  <div class="inv-page">
+    <section class="inv-hero inv-wrap" aria-labelledby="inv-title">
+      <div class="inv-hero-copy">
+        <p class="inv-kicker">Invitaciones digitales · Koderyx</p>
+        <h1 id="inv-title">El comienzo de<br /><em>un gran día.</em></h1>
+        <p>Una invitación personal para reunir a quienes querés. Compartí los detalles del encuentro y un poco de la historia que hace especial ese momento.</p>
+        <div class="inv-actions">
+          <a class="inv-button" href="#modelos">Explorar invitaciones <span aria-hidden="true">↗</span></a>
+          <a class="inv-text-link" href="#planes">Conocer los planes <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="inv-hero-meta">Desde {price(giftPlans[0])} ARS · pago único · {giftOffer.months} meses online{giftOffer.active ? ' · cupo promocional sujeto a confirmación' : ''}</p>
+      </div>
+      <div class="inv-hero-photo">
+        <img src="/regalos/imagenes-demo/propuesta-matrimonio/01.jpg" alt="Pareja de ejemplo para una invitación de casamiento" width="1200" height="1500" />
+        <div><span>Una fecha, una historia</span><strong>El primer recuerdo empieza con la invitación.</strong></div>
+      </div>
+    </section>
+
+    <div class="inv-wrap">
+      <details class="inv-plan-disclosure" id="planes">
+        <summary>
+          <span class="inv-plan-summary-copy"><small>Elegí cómo contar tu historia</small><strong>Ver qué incluye cada plan</strong></span>
+          <span class="inv-plan-summary-side"><span class="inv-plan-names">Estándar · Intermedio · Premium</span><span class="inv-plan-chevron" aria-hidden="true">⌄</span></span>
+        </summary>
+        <div class="inv-plan-content">
+          <p class="inv-plan-intro">La plantilla de cumpleaños o casamiento se puede personalizar con cualquiera de los tres planes. Los importes y prestaciones son los mismos del presupuesto de regalos.</p>
+          <div class="inv-plan-grid">
+            {giftPlans.map((plan) => (
+              <article class:list={['inv-plan-card', { 'inv-plan-card-featured': plan.id === 'intermedio' }]}>
+                <div class="inv-plan-card-head"><span>{plan.badge}</span><h3>{plan.name}</h3><p>{invitationPlanDescriptions[plan.id]}</p></div>
+                <div class="inv-plan-price"><strong>{price(plan)}</strong><span>ARS · pago único</span>{giftOffer.active && <small>Precio habitual <s>{formatGiftPrice(plan.price)}</s></small>}</div>
+                <ul>{plan.features.map((feature) => <li>{feature}</li>)}</ul>
+                <a href={`/regalos?plan=${plan.id}#kdx-regalos-presupuesto`}>Elegir {plan.name} <span aria-hidden="true">↗</span></a>
+              </article>
+            ))}
+          </div>
+          <p class="inv-plan-footnote">Los tres planes incluyen fecha, ubicación, cuenta regresiva y confirmación por WhatsApp en las plantillas de invitación, además de {giftOffer.months} meses de publicación. La música comienza solo cuando el visitante elige reproducirla. Las fotos y correcciones indicadas son el total de cada plan.{giftOffer.active ? ` La promoción está sujeta a la confirmación de uno de los primeros ${giftOffer.places} cupos.` : ''}</p>
+        </div>
+      </details>
+    </div>
+
+    <section class="inv-benefits inv-wrap" aria-label="Lo esencial de cada invitación">
+      <div><span>01 / La fecha</span><strong>Cuenta regresiva</strong><p>El día importante, siempre a la vista.</p></div>
+      <div><span>02 / El lugar</span><strong>Ubicación clara</strong><p>Los datos del encuentro y el acceso al mapa.</p></div>
+      <div><span>03 / La respuesta</span><strong>Confirmación por WhatsApp</strong><p>Un mensaje preparado para el anfitrión, listo para revisar y enviar.</p></div>
+    </section>
+
+    <section class="inv-models inv-wrap" id="modelos" aria-labelledby="inv-models-title">
+      <div class="inv-section-head"><div><p class="inv-kicker">Elegí una base</p><h2 id="inv-models-title">Dos ocasiones.<br /><em>Infinitas historias.</em></h2></div><p>Las demostraciones usan fotos y datos de ejemplo. La invitación final se personaliza con tus textos, imágenes y detalles.</p></div>
+      <div class="inv-model-grid">
+        {invitations.map((experience) => (
+          <article class="inv-model">
+            <a class="inv-model-image" href={`/regalos/plantillas/${experience.slug}.html`} aria-label={`Ver demostración de ${experience.title}`}><img src={`/regalos/imagenes-demo/${experience.slug}/01.jpg`} alt={`Foto de muestra para ${experience.title}`} width="1200" height="1500" loading="lazy" /><span>Ver demostración <span aria-hidden="true">↗</span></span></a>
+            <div class="inv-model-copy"><span>{experience.tag}</span><h3>{experience.title}</h3><p>{experience.description}</p><div><a href={`/regalos/plantillas/${experience.slug}.html`}>Explorar la demo ↗</a><a href={`/regalos?template=${experience.slug}#kdx-regalos-presupuesto`}>Armar presupuesto ↗</a></div></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <div class="inv-wrap"><InvitationTwoMoments /></div>
+
+    <section class="inv-order inv-wrap" aria-labelledby="inv-order-title">
+      <div><p class="inv-kicker">Así de simple</p><h2 id="inv-order-title">De la idea<br /><em>al enlace.</em></h2></div>
+      <ol>
+        <li><strong>Elegís una demo y un plan.</strong> Podés comparar arriba lo que incluye cada uno y <a href="/regalos#kdx-regalos-presupuesto">armar tu presupuesto</a>.</li>
+        <li><strong>Nos enviás el material.</strong> Fecha, horario, lugar, textos y fotos. Acordamos alcance y entrega cuando esté todo completo.</li>
+        <li><strong>Revisás y compartís.</strong> Habitualmente la preparamos en 1 a 3 días hábiles desde la confirmación y recepción del material. Recibís un enlace listo para enviar.</li>
+      </ol>
+    </section>
+    <section class="inv-terms inv-wrap" aria-labelledby="inv-terms-title"><div><p class="inv-kicker">Para elegir con claridad</p><h2 id="inv-terms-title">Los detalles<br /><em>importan.</em></h2></div><div><p>El precio base depende del <a href="#planes">plan vigente</a>. Incluye {giftOffer.months} meses de publicación desde la entrega definitiva; si tu evento requiere más tiempo, consultanos por una extensión. El presupuesto permite elegir extras y muestra el total estimado antes de abrir WhatsApp.</p><p>La confirmación abre WhatsApp con un mensaje listo para revisar y enviar. No hay un formulario que guarde respuestas ni una lista de invitados. La vista «Después del evento» es un prototipo y su actualización se cotiza por separado.</p><a class="inv-button" href="/regalos?template=invitacion-cumpleanos#kdx-regalos-presupuesto">Armar mi presupuesto <span aria-hidden="true">↗</span></a></div></section>
+    <section class="inv-final inv-wrap"><div><p class="inv-kicker">También hay sorpresas para regalar</p><h2>¿Buscás una página para una persona especial?</h2><a href="/regalos">Explorar regalos digitales <span aria-hidden="true">↗</span></a></div></section>
+  </div>
+</Layout>
