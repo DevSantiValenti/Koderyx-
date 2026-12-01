@@ -115,6 +115,7 @@
   .project-gimnasios.has-project-images { background: #161a1b; }
   .project-turnero-facil.has-project-images { background: #e8edeb; }
   .project-escarlata-nails.has-project-images { background: #f9f6f2; }
+  .project-sorigami.has-project-images { background: #fff; }
   .project-escarlata-nails.project-visual-large .project-image-panel > img { max-height: 220px; }
   .project-turnero-facil .project-image-panel.dual-image > img { border-radius: 4px; box-shadow: 0 8px 22px #17231e32; }
   .project-image-panel { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; padding-bottom: 20px; }

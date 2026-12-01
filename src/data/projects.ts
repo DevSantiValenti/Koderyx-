@@ -121,4 +121,26 @@ export const projects: Project[] = [
     logos: [{ src: '/images/projects/escarlata-logo.webp', alt: 'Logo oficial de Escarlata, el mismo que usa su perfil de Instagram.', width: 150, height: 150 }],
     url: 'https://escarlatanails.netlify.app/',
   },
+  {
+    slug: 'sorigami', name: 'SORIGAMI', shortName: 'SORIGAMI',
+    sector: 'Moda · Indumentaria de autor', category: 'Sitio de marca y catálogo digital',
+    description: 'Una web de indumentaria de autor que combina la historia de Sorigami, un catálogo fotográfico y consultas personalizadas por WhatsApp.',
+    problem: 'Sorigami, la marca de Soraya Romero, necesitaba trasladar su identidad artística y su trabajo de neoartesanía textil a una experiencia digital. El desafío era presentar la historia y los procesos de la marca, ordenar las fotografías de cada diseño y facilitar consultas en las que quedara claro qué prenda o propuesta personalizada interesaba.',
+    solution: 'Desarrollamos un sitio con una composición editorial que conecta la historia de la marca con su colección. El catálogo permite filtrar por categoría y abrir cada diseño para recorrer sus fotografías y descripción. Desde la ficha o el catálogo se puede iniciar una consulta por WhatsApp con el nombre y el enlace de la prenda. El recorrido de personalizados permite elegir una tipología y una referencia de teñido para conversar con la marca sobre esa propuesta.',
+    featureGroups: [
+      { title: 'Identidad y colección', items: ['Presentación de la marca, historia de Soraya y proceso textil', 'Catálogo de ocho diseños con 28 fotografías reales', 'Filtros por categoría y fichas individuales con enlaces compartibles', 'Galerías con miniaturas, descripciones y diseños relacionados'] },
+      { title: 'Consultas y personalizados', items: ['Consultas por WhatsApp con el nombre, la categoría y el enlace del diseño', 'Selección entre seis tipologías y cuatro referencias cromáticas ilustrativas', 'Resumen y enlace para recuperar la combinación elegida', 'Consulta de la combinación para acordar medidas, posibilidades y presupuesto con la marca'] },
+      { title: 'Experiencia y contenido', items: ['Navegación adaptable a celular, tablet y escritorio', 'Preguntas frecuentes, contacto y enlace a Instagram', 'Foco visible, textos alternativos y efectos que respetan el movimiento reducido', 'Catálogo y contenido de marca centralizados en archivos editables'] },
+    ],
+    technicalApproach: 'Sitio estático construido con HTML, CSS y JavaScript nativo. Un generador en Node.js transforma los datos JSON de la marca y del catálogo en páginas individuales, metadatos y sitemap. Las imágenes WebP se sirven como recursos locales y los enlaces de WhatsApp preparan mensajes editables con el contexto de la elección. La publicación se realiza en Netlify.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'JSON', 'Netlify'],
+    result: 'Un sitio desarrollado por KODERYX y publicado en Netlify, con ocho diseños y 28 fotografías organizadas. La experiencia conecta la exploración de la colección con la atención personal de Sorigami: cada consulta conserva el diseño o la combinación elegida, y las condiciones de la prenda se acuerdan con la marca.',
+    cover: null,
+    screenshots: [
+      { src: '/images/projects/sorigami-catalogo.webp', alt: 'Catálogo real de Sorigami: diseños de indumentaria de autor, galerías y accesos para consultar precio.', width: 1425, height: 990 },
+      { src: '/images/projects/sorigami-personalizado.webp', alt: 'Selector de personalizados de Sorigami: tipología de prenda y referencias ilustrativas de teñido para consultar por WhatsApp.', width: 1425, height: 990 },
+    ],
+    logos: [{ src: '/images/projects/sorigami-logo.png', alt: 'Logo oficial de Sorigami, con su nombre y una figura de origami.', width: 1147, height: 348 }],
+    url: 'https://sorigami.netlify.app/',
+  },
 ];

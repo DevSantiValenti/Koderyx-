@@ -50,7 +50,7 @@ private/regalos/   Prototipos originales, ignorados por Git y fuera de dist/
 netlify.toml       Build, redirecciones, caché y cabeceras
 ```
 
-Rutas: `/`, `/servicios`, `/proyectos`, cinco fichas `/proyectos/:slug`, `/regalos`, `/contacto`, `/privacidad`, `/gracias` y una página `404.html`.
+Rutas: `/`, `/servicios`, `/proyectos`, seis fichas `/proyectos/:slug` (incluida `/proyectos/sorigami`), `/regalos`, `/contacto`, `/privacidad`, `/gracias` y una página `404.html`.
 
 ## Catálogo de regalos
 
@@ -153,7 +153,7 @@ Ver [propiedades de dominio](https://support.google.com/webmasters/answer/34592?
 
 El favicon oficial se extrae del isotipo circular “K”, sin el texto del logo. `node scripts/prepare-assets.mjs` genera `/favicon.ico`, `/favicon-48x48.png`, `/favicon-96x96.png` y `/apple-touch-icon.png` en `public/`; el layout compartido referencia esas rutas estables. `robots.txt` no las bloquea. Después del despliegue, comprobar las URLs públicas y solicitar una nueva inspección de la página principal en Search Console para que Google vuelva a rastrear el icono.
 
-`robots.txt` permite rastreo y referencia el sitemap. Las diez páginas de contenido son indexables y están enlazadas internamente. `/gracias` y `/404.html` tienen **noindex intencional** y no aparecen en el sitemap.
+`robots.txt` permite rastreo y referencia el sitemap. Las páginas de contenido son indexables y están enlazadas internamente. `/gracias` y `/404.html` tienen **noindex intencional** y no aparecen en el sitemap.
 
 ## Agregar o editar proyectos
 
@@ -175,6 +175,7 @@ Orígenes de los recursos proporcionados por el titular:
 - ELECTRODENTAL NEA: `https://electrodentalnea.com.ar/uploads/logo/05b15b3e-7b66-4d6b-9ea9-c87136618726.png`
 - HALCÓN GYM: `http://66.97.36.196:8081/img/halcongympng.png`
 - ClubFit House: `http://66.97.36.196:8080/img/clubfit-removebg-preview.png`
+- Sorigami: logo de `Proyecto Sorigami/public/assets/brand/sorigami-logo.png` y capturas reales del catálogo y del selector desde `.local/qa/` de ese proyecto. Las capturas se exportaron a WebP para el portfolio; las referencias de teñido se describen como ilustrativas.
 
 Los recursos se sirven localmente, sin hotlinks HTTP ni dependencia de esos servidores al visitar KODERYX. `scripts/prepare-assets.mjs` regenera los formatos optimizados a partir de los originales. `scripts/capture-projects.mjs` permite actualizar las dos capturas públicas con Playwright.
 
